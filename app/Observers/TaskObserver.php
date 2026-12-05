@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Observers;
+use Illuminate\Support\Facades\Log;
+use App\Models\Task;
+
+class TaskObserver
+{
+    /**
+     * Handle the Task "created" event.
+     */
+    public function created(Task $task): void
+    {
+        Log::info('task created', ['id' => $task->id, 'title' => $task->title]);
+    }
+
+    /**
+     * Handle the Task "updated" event.
+     */
+    public function updated(Task $task): void
+    {
+        Log::info('task updated', ['task' => $task]);
+    }
+
+    /**
+     * Handle the Task "deleted" event.
+     */
+    public function deleted(Task $task): void
+    {
+        Log::info('task deleted', ['task' => $task]);
+    }
+
+    /**
+     * Handle the Task "restored" event.
+     */
+    public function restored(Task $task): void
+    {
+        Log::info('task restored', ['task' => $task]);
+    }
+
+    /**
+     * Handle the Task "force deleted" event.
+     */
+    public function forceDeleted(Task $task): void
+    {
+        //
+    }
+}
