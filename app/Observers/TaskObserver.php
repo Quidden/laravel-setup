@@ -19,7 +19,10 @@ class TaskObserver
      */
     public function updated(Task $task): void
     {
-        Log::info('task updated', ['task' => $task]);
+        if($task->wasChanged('status')){
+            Log::info('task status updated', ['task_id' => $task->id, 'old_status' => $task->getOriginal('status'),
+                'new_status' => $task->status]);
+        }
     }
 
     /**
