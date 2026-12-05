@@ -3,6 +3,7 @@
 namespace App\Observers;
 use Illuminate\Support\Facades\Log;
 use App\Models\Task;
+use App\Events\TaskCreated;
 
 class TaskObserver
 {
@@ -12,6 +13,7 @@ class TaskObserver
     public function created(Task $task): void
     {
         Log::info('task created', ['id' => $task->id, 'title' => $task->title]);
+        TaskCreated::dispatch($task);
     }
 
     /**

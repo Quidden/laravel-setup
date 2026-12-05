@@ -6,8 +6,6 @@ use App\Models\Task;
 use App\Observers\TaskObserver;
 use Illuminate\Support\ServiceProvider;
 
-Task::observe(TaskObserver::class);
-
 class AppServiceProvider extends ServiceProvider
 {
     /**

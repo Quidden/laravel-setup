@@ -19,7 +19,6 @@ class TaskController extends Controller
     public function store(StoreTaskRequest $request)
     {
         $task = Task::create($request->validated());
-        TaskCreated::dispatch($task);
         return (new TaskResource($task))->response()->setStatusCode(201);
     }
 
